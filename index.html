@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>حين خطفت عيناها قلبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0b;
+  --paper:#ece7de;
+  --paper-dim:#b9b2a6;
+  --gold:#c9a468;
+  --hairline:rgba(236,231,222,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Noto Naskh Arabic', serif;
+  overflow:hidden;
+}
+.book{
+  height:100svh;
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+.page{
+  min-height:100svh;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(20px,5vw,56px) clamp(20px,6vw,72px);
+  position:relative;
+}
+.page::before{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  right:clamp(8px,2.4vw,22px);
+  width:1px;
+  background:var(--hairline);
+}
+.no{
+  position:absolute;
+  top:clamp(18px,4vh,36px);
+  right:clamp(16px,4.5vw,40px);
+  font-family:'Aref Ruqaa',serif;
+  font-size:13px;
+  letter-spacing:.2em;
+  color:var(--paper-dim);
+}
+/* ---------- cover ---------- */
+.cover{text-align:center;gap:0}
+.cover .bismil{
+  font-size:clamp(13px,3.4vw,16px);
+  color:var(--gold);
+  letter-spacing:.35em;
+  margin-bottom:26px;
+  opacity:.9;
+}
+.cover h1{
+  font-family:'Aref Ruqaa',serif;
+  font-weight:700;
+  font-size:clamp(40px,11vw,84px);
+  line-height:1.25;
+  margin-bottom:18px;
+}
+.cover h1 em{
+  font-style:normal;
+  color:var(--gold);
+}
+.cover .sub{
+  font-size:clamp(15px,4vw,19px);
+  color:var(--paper-dim);
+  line-height:2;
+  max-width:30ch;
+  margin-inline:auto;
+}
+.cover .rule{
+  width:64px;height:1px;background:var(--gold);
+  margin:30px auto;
+  opacity:.7;
+}
+.hint{
+  position:absolute;
+  bottom:clamp(20px,5vh,44px);
+  inset-inline:0;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--paper-dim);
+  letter-spacing:.18em;
+}
+.hint::after{
+  content:"";
+  display:block;
+  width:1px;height:26px;
+  margin:10px auto 0;
+  background:linear-gradient(var(--gold),transparent);
+  animation:drip 2.2s ease-in-out infinite;
+}
+@keyframes drip{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- ornament (replaces photo frame) ---------- */
+.orn{
+  width:min(70vw,320px);
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.orn .glyph{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(34px,9vw,58px);
+  color:var(--gold);
+  opacity:.85;
+}
+.orn .ring{
+  position:absolute;
+  inset:-22px;
+  border:1px solid var(--hairline);
+  border-radius:50%;
+  pointer-events:none;
+}
+.chapter{
+  margin-top:clamp(22px,4.5vh,38px);
+  text-align:center;
+  max-width:46ch;
+}
+.chapter .eyebrow{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(22px,6vw,30px);
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.chapter p{
+  font-size:clamp(15.5px,4.1vw,18.5px);
+  font-weight:400;
+  line-height:2.15;
+  color:var(--paper);
+  text-align:center;
+}
+
+/* ---------- closing ---------- */
+.closing{text-align:center}
+.closing .mark{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(26px,7vw,40px);
+  line-height:1.9;
+  max-width:22ch;
+}
+.closing .mark em{font-style:normal;color:var(--gold)}
+.closing .tail{
+  margin-top:26px;
+  color:var(--paper-dim);
+  font-size:14.5px;
+  letter-spacing:.12em;
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.d1{transition-delay:.15s}
+.rv.d2{transition-delay:.35s}
+.page.in .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{transition:none;opacity:1;transform:none}
+  .book{scroll-behavior:auto}
+  .hint::after{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="book" id="book">
+
+  <!-- الغلاف -->
+  <section class="page cover in">
+    <div class="bismil rv">أُهديكَ هذي الصفحات</div>
+    <h1 class="rv d1">حين خطفت<br><em>عيناها</em> قلبي</h1>
+    <div class="rule rv d1"></div>
+    <p class="sub rv d2">قصةُ حبٍّ بدأت صدفة… وبقيت خالدة</p>
+    <div class="hint">اسحب للأسفل</div>
+  </section>
+
+  <!-- ١ يوم كأي يوم -->
+  <section class="page">
+    <span class="no">١ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">✦</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">يومٌ كأيّ يوم</div>
+      <p class="rv d2">كانت الأيام تمرّ متشابهة، رتيبة، لا تحمل وعدًا بجديد. لم أكن أؤمن أنّ الحبّ يأتي فجأة، بلا استئذان. تعلّمتُ يومها أنّ القلب لا يسأل العقل إذنًا، وأنّ لحظة عابرة قد تحمل أثرًا لا تحمله سنوات.</p>
+    </div>
+  </section>
+
+  <!-- ٢ صدفة الطابعة -->
+  <section class="page">
+    <span class="no">٢ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">۞</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">صدفةٌ لم تكن في الحسبان</div>
+      <p class="rv d2">تعطّلت الطابعة في ذلك اليوم، أمرٌ بسيط اعتدنا عليه. اقتربتُ لأصلحها، فاقتربت هي بابتسامة بسيطة وسؤالٍ عابر. رفعتُ نظري للحظة واحدة… فقُلبت موازين القلب رأسًا على عقب. هكذا هو الحبّ أحيانًا، يأتي متخفّيًا في ثوب الصدفة.</p>
+    </div>
+  </section>
+
+  <!-- ٣ أول نظرة -->
+  <section class="page">
+    <span class="no">٣ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">✧</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">أوّل نظرة</div>
+      <p class="rv d2">حين التقت عيناي بعينيها، شعرتُ أنّ الزمن تباطأ، وأنّ ضجيج المكتب خفتَ فجأة. لم يبقَ إلا خفقانُ قلبٍ بإيقاعٍ لم أعهده من قبل. بذرةٌ غُرست يومها في أرض القلب، سقيت بكلّ لقاءٍ عابر حتى صارت شجرة راسخة.</p>
+    </div>
+  </section>
+
+  <!-- ٤ عيناها -->
+  <section class="page">
+    <span class="no">٤ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">☾</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">عيناها… حكاية وحدها</div>
+      <p class="rv d2">لم تكونا كباقي العيون. فيهما دفءٌ يخاطب القلب مباشرة، وصفاءٌ يشبه صفاء السماء بعد المطر. كنت أرى فيهما لغةً صامتة، تصل إلى القلب دون أن تمرّ بالعقل. بعض العيون خُلقت لتكون استثناءً، وعيناها كانتا كذلك.</p>
+    </div>
+  </section>
+
+  <!-- ٥ النظرات البريئة -->
+  <section class="page">
+    <span class="no">٥ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">✦</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">النظرات البريئة</div>
+      <p class="rv d2">لم يكن في نظراتها أيّ تكلّف، بل كانت بريئة صافية، كنظرة طفلة لم تتعلّم بعد إخفاء مشاعرها. هذه البراءة تحديدًا هي ما جعل القلب يستسلم دون مقاومة، فالقلب لا يقوى على مواجهة الصدق.</p>
+    </div>
+  </section>
+
+  <!-- ٦ أيام لم تعد كسابقتها -->
+  <section class="page">
+    <span class="no">٦ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">۞</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">أيامٌ لم تعد كسابقتها</div>
+      <p class="rv d2">أصبحتُ أنتظر الصباح بشوقٍ غريب، على أملِ أن تمرّ من أمامي ولو للحظات. صوتُ خطواتها، صدى ضحكتها من بعيد، كانا كافيَين لإدخال البهجة إلى يومي كاملًا. لم أكن أتخيّل أنّ هذه الحكاية الجميلة ستحمل فراقًا لم أتوقّعه.</p>
+    </div>
+  </section>
+
+  <!-- ٧ حين أصر القلب -->
+  <section class="page">
+    <span class="no">٧ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">✧</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">حين أصرّ القلب على اختياره</div>
+      <p class="rv d2">حاولتُ إقناع نفسي أنّ ما أشعر به سيزول مع الوقت، لكن كلّما حاولتُ إبعاد التفكير بها، عادت بقوّةٍ أكبر. أصرّ القلب فيّ، وأصرّت هي في كلّ زاوية من تفكيري. تعلّمتُ حينها أنّ الحبّ الحقيقيّ لا يُستأذن فيه.</p>
+    </div>
+  </section>
+
+  <!-- ٨ الخبر -->
+  <section class="page">
+    <span class="no">٨ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">☾</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">الخبر الذي هدّ الروح</div>
+      <p class="rv d2">وصلني الخبر: إنّها ستتزوّج من غيري. سقطت الكلمات على القلب كصاعقة. علمتُ فيما بعد أنّ الأمر لم يكن اختيارًا خالصًا منها، فالظروف أحيانًا تُقرّر عن القلب ما لا يشتهيه. لم يكن الأمر بكيفها، بل كانت الأقدار قد رسمت طريقًا آخر.</p>
+    </div>
+  </section>
+
+  <!-- ٩ الوداع الصامت -->
+  <section class="page">
+    <span class="no">٩ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">✦</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">وداعٌ لم يُقَل</div>
+      <p class="rv d2">لم تكن هناك كلمات فراق، فقط ابتعادٌ تدريجي، وصمتٌ يكبر يومًا بعد يوم. ودّعتها في قلبي بصمت، دون أن تدري، فبعض المشاعر تُصان بصمتها أكثر ممّا تُصان بالبوح. رحلت وهي لا تعلم، ورحل معها فصلٌ كاملٌ من حياتي.</p>
+    </div>
+  </section>
+
+  <!-- ١٠ الفراغ -->
+  <section class="page">
+    <span class="no">١٠ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">۞</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">الفراغ الذي تركته</div>
+      <p class="rv d2">شعرتُ بفراغٍ غريب، والممرّات التي كانت تمرّ منها أصبحت تحمل صمتًا ثقيلًا. حاولتُ أن أشغل نفسي بالعمل، لكنّ الذكريات كانت أقوى من كلّ محاولاتي. تعلّمتُ أنّ بعض الأشخاص يتركون أثرًا لا يُمحى، حتى لو لم تعلم هي به يومًا.</p>
+    </div>
+  </section>
+
+  <!-- ١١ رغم البعد -->
+  <section class="page">
+    <span class="no">١١ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">✧</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">رغم البعد، الحبّ باقٍ</div>
+      <p class="rv d2">مرّت السنون، وتغيّرت أشياء كثيرة، لكنّ مكانتها في قلبي بقيت على حالها. لا أطمع اليوم بشيء، فقد تزوّجت من غيري وأصبح لها طريقها الخاص الذي رسمته الظروف، وأنا أحترم ذلك وأدعو لها بالسعادة. لكنّ القلب، بطبعه العنيد، لا يُجبر على النسيان.</p>
+    </div>
+  </section>
+
+  <!-- ١٢ رسالة لم تُرسل -->
+  <section class="page">
+    <span class="no">١٢ / ١٢</span>
+    <div class="orn rv"><span class="ring"></span><span class="glyph">☾</span></div>
+    <div class="chapter">
+      <div class="eyebrow rv d1">رسالة لم تُرسل</div>
+      <p class="rv d2">لو كان بإمكاني أن أقول لكِ يومًا ما بداخلي، لقلت: شكرًا لأنّك مررتِ في حياتي ولو للحظات. أتمنّى لكِ حياةً مليئة بالسعادة، وأنا هنا أحمل ذكراكِ نقيّةً صادقة، أُودّعها بابتسامةٍ لا بحسرة.</p>
+    </div>
+  </section>
+
+  <!-- الخاتمة -->
+  <section class="page closing">
+    <p class="mark rv">اثنتا عشرة صفحة…<br>وحكايةٌ <em>واحدة</em>.</p>
+    <p class="tail rv d1">النهاية التي تشبه البداية ✦</p>
+  </section>
+
+</main>
+<script>
+const pages=document.querySelectorAll('.page');
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:.35});
+pages.forEach(p=>io.observe(p));
+</script>
+</body>
+</html>
